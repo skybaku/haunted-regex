@@ -6,10 +6,11 @@ export default defineConfig({
   base: "./",
   build: {
     rollupOptions: {
-      // The 2D app stays the main page; the 3D race is a second page beside it.
+      // The comparison, race and signpost room each have a direct entry.
       input: {
         main: resolve(__dirname, "index.html"),
         game: resolve(__dirname, "game.html"),
+        signpost: resolve(__dirname, "signpost.html"),
       },
     },
   },

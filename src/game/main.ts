@@ -147,7 +147,9 @@ function buildHud(enc: Encounter): Hud {
   const back = el("a", "hud-link", "← 2D view");
   back.href = "./index.html";
   const view = button("hud-btn", "Overhead view (V)", "view");
-  top.append(title, back, view);
+  const signpost = el("a", "hud-link", "Room 2 · The Signpost at the Fork →");
+  signpost.href = "./signpost.html";
+  top.append(title, back, signpost, view);
 
   const lanesEl = el("div", "hud-lanes");
   const lanes = {} as Record<Side, LaneHud>;
