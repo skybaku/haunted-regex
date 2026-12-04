@@ -67,6 +67,8 @@ const HALL_VIEW: View = { pos: [0, 1.8, 9.2], yaw: 0.04, pitch: -0.07 };
 // last door is. The glide clears the wall top before it crosses the wall.
 const RACE_VIEW: View = { pos: [0, 9.5, -1.5], yaw: 0, pitch: -0.45 };
 const OVERHEAD_VIEW: View = { pos: [0, 15, 5], yaw: 0, pitch: -1.0 };
+/** While swapping the last tile: over the hallways, looking at the stuck point. */
+const CHOICE_VIEW: View = { pos: [0, 8.5, -6.5], yaw: 0, pitch: -0.62 };
 
 const COLORS = {
   stone: [0.2, 0.17, 0.23] as Vec3,
@@ -388,7 +390,7 @@ export function startGame(doc: Document = document): StartResult {
       hud.prompt.textContent =
         phase === "predict"
           ? enc.tile === null
-            ? `Swap the last tile '${enc.baseInput[len - 1]}' for a new one, then pull the lever.`
+            ? `The faint ghosts show where they got stuck: right before the last tile '${enc.baseInput[len - 1]}'. Put a new character in the empty slot.`
             : `The last tile is now '${enc.tile}'. Pull the lever to send the ghosts in.`
           : phase === "racing"
             ? `Last tile: '${enc.tile}'. Does the left ghost turn back?`
@@ -455,6 +457,11 @@ export function startGame(doc: Document = document): StartResult {
         reveal =
           `✗ Still trapped in front of ${tileName(j.blockedAt ?? len)}. ` +
           `The left ghost turned back ${plural(j.turns.length, "time")} in ${fmt(j.steps)} steps.`;
+        const b = baseline[RESCUE_SIDE];
+        const orig = enc.baseInput[len - 1];
+        if (j.steps === b.steps && j.turns.length === b.turns.length) {
+          reveal += ` That is exactly what it did with '${orig}': '${enc.tile}' stopped it just like '${orig}' did.`;
+        }
         correct = "false";
       }
     }
@@ -485,6 +492,7 @@ export function startGame(doc: Document = document): StartResult {
       } else {
         hud.next.textContent = other ? `Try the other character: '${other}' (Enter)` : "Try again (Enter)";
       }
+      void lastTrapped;
     }
     hud.restart.hidden = phase !== "done";
     hud.restart.textContent = rescue ? "Start over (R)" : "↺ Replay the race (R)";
@@ -527,8 +535,17 @@ export function startGame(doc: Document = document): StartResult {
     },
   });
 
+  /** Where each ghost got stuck in the last finished round, shown while choosing. */
+  let echoes: Record<Side, number | null> = { left: null, right: null };
+  /** The last round's trapped journey of the rescue ghost, with its last tile. */
+  let lastTrapped: { tile: string; steps: number; turns: number } | null = null;
   const handle = (events: RaceEvent[]): void => {
-    if (events.some((e) => e.type === "race-done")) enc.settle();
+    if (events.some((e) => e.type === "race-done")) {
+      enc.settle();
+      for (const side of SIDES) echoes[side] = journeys[side].reachedDoor ? null : journeys[side].blockedAt;
+      const j = journeys[RESCUE_SIDE];
+      lastTrapped = j.reachedDoor ? null : { tile: enc.input[len - 1], steps: j.steps, turns: j.turns.length };
+    }
     if (events.length > 0) syncPanel();
   };
 
@@ -555,7 +572,7 @@ export function startGame(doc: Document = document): StartResult {
     resetGhostMarks();
     controller.setLength(enc.game.data.length);
     controller.reset();
-    glideTo(HALL_VIEW);
+    glideTo(enc.stage === "rescue" ? CHOICE_VIEW : HALL_VIEW);
     syncPanel();
     updateHud();
   };
@@ -588,6 +605,8 @@ export function startGame(doc: Document = document): StartResult {
   const restart = (): void => {
     if (enc.game.phase === "racing") return;
     enc.restart();
+    echoes = { left: null, right: null };
+    lastTrapped = null;
     toPredict();
   };
   const skip = (): void => {
@@ -844,8 +863,10 @@ export function startGame(doc: Document = document): StartResult {
       }
     }
 
+    const choosing = enc.stage === "rescue" && enc.game.phase === "predict";
     for (let i = 0; i <= input.length; i++) {
-      const label = i < input.length ? input[i] : "END";
+      let label = i < input.length ? input[i] : "END";
+      if (choosing && enc.tile === null && i === len - 1) label = "?";
       let color: Vec3 = [1, 1, 1];
       let emissive = 0.12;
       let height = 0.06;
@@ -853,6 +874,10 @@ export function startGame(doc: Document = document): StartResult {
         color = COLORS.gold;
         emissive = 0.6;
         height = 0.12;
+      }
+      if (choosing && enc.tile === null && i === len - 1) {
+        color = COLORS.gold;
+        emissive = 0.3 + 0.6 * pulse; // the empty slot waits for a tile
       }
       if (state === "trapped" && i === j.blockedAt) {
         color = COLORS.red;
@@ -869,9 +894,9 @@ export function startGame(doc: Document = document): StartResult {
       }
       items.push(box([x, -0.02 + height / 2 - 0.03, tileZ(i)], [2.5, height, TILE - 0.12], color, emissive, tileTex(label)));
     }
-    if (changed !== null) {
+    if (changed !== null || (choosing && enc.tile === null)) {
       // A gold frame around the swapped tile, so the change is easy to find.
-      const z = tileZ(changed);
+      const z = tileZ(changed ?? len - 1);
       for (const dz of [-1, 1]) items.push(box([x, 0.08, z + dz * (TILE / 2 - 0.06)], [2.6, 0.05, 0.08], COLORS.gold, 1));
       for (const dx of [-1, 1]) items.push(box([x + dx * 1.27, 0.08, z], [0.08, 0.05, TILE], COLORS.gold, 1));
     }
@@ -942,6 +967,24 @@ export function startGame(doc: Document = document): StartResult {
     lights.push({ pos: [x, 1.7 + bob, g.z], color: [color[0] * k, color[1] * k, color[2] * k] });
     void j;
     void s;
+  };
+
+  /** Faint ghosts where the last round got stuck, so the evidence stays in view. */
+  const echoGhosts = (items: DrawItem[]): void => {
+    if (!(enc.stage === "rescue" && enc.game.phase === "predict")) return;
+    for (const side of SIDES) {
+      const at = echoes[side];
+      if (at === null) continue;
+      // Stand one tile back from the stuck point, so the slot itself stays visible.
+      const root = chain(translation(LANE_X[side], -0.2, tileZ(at) + TILE * 1.05), scaling(0.7, 0.62, 0.7));
+      const part = (m: Mesh, center: Vec3, size: Vec3): DrawItem => ({
+        mesh: m,
+        model: multiply(root, chain(translation(...center), scaling(...size))),
+        color: COLORS.ghostTrapped,
+        emissive: 0.18,
+      });
+      items.push(part(scene.meshes.sphere, [0, 1.45, 0], [0.9, 0.9, 0.9]), part(scene.meshes.cylinder, [0, 0.95, 0], [0.9, 0.95, 0.9]));
+    }
   };
 
   const pedestals = (items: DrawItem[]): void => {
@@ -1040,6 +1083,7 @@ export function startGame(doc: Document = document): StartResult {
       ghostItems(side, items, lights);
     }
     pedestals(items);
+    echoGhosts(items);
     renderer.draw(items, {
       viewProj,
       camPos: cam.pos,
