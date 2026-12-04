@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Haunted Regex · Ghost Race (3D)</title>
+    <style>
+      :root {
+        --text: #eee7d9; --muted: #b3a9c2; --panel: rgba(18, 14, 26, 0.82); --line: #4a3f5a;
+        --warm: #ffb54d; --forward: #8be89a; --back: #ff6b7f; --done: #ffd76a;
+        --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #08060d; color: var(--text); font-family: system-ui, sans-serif; overflow: hidden; }
+      #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+      #scene:focus-visible { outline: 3px solid var(--warm); outline-offset: -3px; }
+      .hud { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; padding: 0.75rem; gap: 0.6rem; }
+      .hud > * { pointer-events: auto; }
+      .hud-top { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; align-self: stretch; }
+      .hud-title { margin: 0; font-size: 1.15rem; color: var(--warm); text-shadow: 0 0 14px rgba(255, 170, 70, 0.5); margin-right: auto; }
+      .hud-link { color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 0.4rem; padding: 0.3rem 0.6rem; text-decoration: none; }
+      .hud-link:hover { border-color: var(--warm); }
+      .hud-btn {
+        font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--line);
+        border-radius: 0.45rem; padding: 0.45rem 0.8rem; cursor: pointer; min-height: 2.5rem;
+      }
+      .hud-btn:hover:not(:disabled) { border-color: var(--warm); }
+      .hud-btn:disabled { opacity: 0.5; cursor: default; }
+      .hud-btn[aria-pressed="true"] { border-color: var(--warm); background: rgba(255, 170, 70, 0.2); font-weight: 700; }
+      .hud-primary { background: linear-gradient(180deg, #ffd27a, #ff9a3c); color: #24140a; border: none; font-weight: 700; box-shadow: 0 0 18px rgba(255, 170, 70, 0.45); }
+      .hud-primary:disabled { background: #4a3a30; color: #cbb; box-shadow: none; }
+      :focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+      .hud-lanes { display: flex; justify-content: space-between; gap: 0.75rem; align-self: stretch; pointer-events: none; }
+      .hud-lane {
+        pointer-events: auto; width: min(20rem, 48%); background: var(--panel); border: 1px solid var(--line);
+        border-radius: 0.7rem; padding: 0.6rem 0.75rem; font-family: var(--mono); backdrop-filter: blur(3px);
+      }
+      .hud-lane[data-state="backtracking"] { border-color: var(--back); }
+      .hud-lane[data-state="finished"] { border-color: var(--done); box-shadow: 0 0 20px rgba(255, 215, 106, 0.3); }
+      .hud-lane-head { display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+      .hud-lane-title { margin: 0; font: 700 1rem system-ui, sans-serif; }
+      .hud-lane-pattern { color: var(--warm); font-size: 1rem; }
+      .hud-state { margin: 0.3rem 0 0.15rem; font-weight: 700; font-size: 1.05rem; }
+      .hud-lane[data-state="waiting"] .hud-state { color: var(--muted); }
+      .hud-lane[data-state="forward"] .hud-state { color: var(--forward); }
+      .hud-lane[data-state="backtracking"] .hud-state { color: var(--back); }
+      .hud-lane[data-state="finished"] .hud-state { color: var(--done); }
+      .hud-step { margin: 0; color: var(--muted); font-size: 0.85rem; }
+      .hud-counts { margin: 0.2rem 0 0.35rem; font-size: 0.95rem; }
+      .hud-adv { color: var(--forward); }
+      .hud-back { color: var(--back); font-weight: 700; }
+      .hud-progress { height: 0.3rem; background: rgba(255, 255, 255, 0.08); border-radius: 999px; overflow: hidden; }
+      .hud-progress-bar { height: 100%; width: 0; background: var(--forward); }
+      .hud-lane[data-state="backtracking"] .hud-progress-bar { background: var(--back); }
+      .hud-lane[data-state="finished"] .hud-progress-bar { background: var(--done); }
+      .hud-panel {
+        margin-top: auto; align-self: center; width: min(44rem, 100%); background: var(--panel);
+        border: 1px solid var(--line); border-radius: 0.8rem; padding: 0.75rem 1rem; text-align: center; backdrop-filter: blur(3px);
+      }
+      .hud-prompt { margin: 0 0 0.5rem; font-size: 1.1rem; }
+      .hud-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+      .hud-row:empty { display: none; }
+      .hud-objective { margin: 0 0 0.3rem; color: var(--warm); font-weight: 600; }
+      .hud-tile[hidden], .hud-btn[hidden] { display: none; }
+      .hud-tile { display: inline-flex; flex-direction: column; align-items: center; min-width: 4rem; padding: 0.3rem 0.9rem; }
+      .hud-tile-char { font-family: var(--mono); font-size: 1.6rem; font-weight: 700; line-height: 1.1; }
+      .hud-tile-key { font-size: 0.7rem; color: var(--muted); }
+      .hud-tile[data-tried="trapped"] .hud-tile-key::after { content: " · trapped"; color: var(--back); }
+      .hud-tile[data-tried="escaped"] .hud-tile-key::after { content: " · escaped"; color: var(--done); }
+      .hud-callout {
+        align-self: center; margin: 0; max-width: 40rem; text-align: center; font-weight: 700; font-size: 1.05rem;
+        color: #ffd0d6; background: rgba(60, 10, 20, 0.78); border: 1px dashed var(--back); border-radius: 0.6rem; padding: 0.4rem 0.9rem;
+      }
+      .hud-callout[hidden] { display: none; }
+      .hud-reveal { margin: 0.5rem 0 0; font-weight: 700; font-size: 1.05rem; }
+      .hud-reveal[data-correct="true"] { color: var(--done); }
+      .hud-reveal[data-correct="false"] { color: var(--back); }
+      .hud-agree { margin: 0.35rem 0 0.5rem; font-family: var(--mono); }
+      .hud-agree[data-agree="true"] { color: var(--done); }
+      .hud-help { margin: 0; align-self: center; font-size: 0.8rem; color: var(--muted); text-align: center; background: rgba(8, 6, 13, 0.6); padding: 0.2rem 0.6rem; border-radius: 0.4rem; }
+      #fallback { max-width: 36rem; margin: 4rem auto; padding: 1.5rem; background: #15121d; border: 1px solid var(--line); border-radius: 0.8rem; line-height: 1.5; }
+      #fallback a { color: var(--warm); font-weight: 700; }
+      body[data-mode="fallback"] { overflow: auto; }
+      @media (max-width: 640px) {
+        .hud { padding: 0.5rem; gap: 0.4rem; }
+        .hud-title { font-size: 0.95rem; }
+        .hud-lane { padding: 0.4rem 0.5rem; }
+        .hud-lane-title { font-size: 0.85rem; }
+        .hud-lane-pattern, .hud-state { font-size: 0.85rem; }
+        .hud-step, .hud-counts { font-size: 0.72rem; }
+        .hud-counts span { display: block; }
+        .hud-panel { padding: 0.5rem; }
+        .hud-prompt { font-size: 0.95rem; }
+        .hud-reveal { font-size: 0.9rem; }
+        .hud-callout { font-size: 0.85rem; }
+        .hud-tile { flex: 0 1 4rem; }
+        .hud-agree { font-size: 0.78rem; }
+        .hud-help { display: none; }
+        .hud-row .hud-btn { flex: 1 1 40%; }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene" tabindex="0" aria-label="3D haunted hall with two corridors. Drag to look around; WASD or arrow keys to move."></canvas>
+    <div id="hud-host"></div>
+    <div id="fallback" hidden>
+      <h1>👻 Haunted Regex · Ghost Race</h1>
+      <p>The 3D race needs WebGL, which isn't available in this browser or device.</p>
+      <p>The same race, with the same traces and counts, is in the 2D view:</p>
+      <p><a href="./index.html">Open the 2D comparison →</a></p>
+    </div>
+    <noscript><p>The 3D race needs JavaScript. <a href="./index.html">Open the 2D comparison</a>.</p></noscript>
+    <script type="module" src="/src/game/main.ts"></script>
+  </body>
+</html>

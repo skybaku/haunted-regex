@@ -1,0 +1,700 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Scaffold the project with Vite, vanilla TypeScript, and Vitest": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171477345
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171593841
+      }
+    ],
+    "1.2 Define core types in `src/core/types.ts`": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171674645
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171710935
+      }
+    ],
+    "1.3 Create the shared demo fixtures module `src/core/fixtures.ts`": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171715748
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171814656
+      }
+    ],
+    "1.4 Implement the milestone parser in `src/core/parser.ts`": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171716286
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171815097
+      }
+    ],
+    "1.5 Implement the instrumented backtracking matcher in `src/core/matcher.ts` and export the public API from `src/core/index.ts`": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171819589
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171923425
+      }
+    ],
+    "1.6 Write the Milestone 1 demo test `tests/demo.test.ts`": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171928677
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171979504
+      }
+    ],
+    "1.7 Write the Milestone 1 sanity test `tests/sanity.test.ts`": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171929813
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171980530
+      }
+    ],
+    "1.8 Build the minimal side-by-side page: `index.html` and `src/ui/main.ts`": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171930228
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171981057
+      }
+    ],
+    "1. Milestone 1: feasibility gate (parse, instrumented match, demo test, plain-text side-by-side page)": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796171981322
+      }
+    ],
+    "2. Checkpoint: Milestone 1 verification": [
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796221903029
+      },
+      {
+        "executionId": "672e1cc6-0b6c-4fd3-b123-0bf770fd8b57",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796222314050
+      },
+      {
+        "executionId": "bcb5f275-2f39-4be2-8391-fc77323b9312",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796226841344
+      },
+      {
+        "executionId": "bcb5f275-2f39-4be2-8391-fc77323b9312",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796227337576
+      }
+    ],
+    "3.1 Implement the corridor layout model in `src/ui/corridorLayout.ts`": [
+      {
+        "executionId": "142d7c34-96f6-4fca-be97-74d7b3cd9335",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796227709064
+      },
+      {
+        "executionId": "142d7c34-96f6-4fca-be97-74d7b3cd9335",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796227916296
+      }
+    ],
+    "3.2 Implement corridor rendering in `src/ui/corridorView.ts`": [
+      {
+        "executionId": "142d7c34-96f6-4fca-be97-74d7b3cd9335",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796227924513
+      },
+      {
+        "executionId": "142d7c34-96f6-4fca-be97-74d7b3cd9335",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228096815
+      }
+    ],
+    "3. Draw the Pattern as a straight corridor": [
+      {
+        "executionId": "142d7c34-96f6-4fca-be97-74d7b3cd9335",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228097038
+      }
+    ],
+    "4.1 Implement `buildReplayModel(run)` in `src/ui/replayModel.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228263107
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228286114
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228526619
+      }
+    ],
+    "4.2 Implement `ReplayController` in `src/ui/replayController.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228263363
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228286832
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228527622
+      }
+    ],
+    "4.3 Wire ghost replay into `src/ui/corridorView.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228263627
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228548840
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229409876
+      }
+    ],
+    "4.4 Add the step-limit message to `src/ui/corridorView.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228263827
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229420515
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229555140
+      }
+    ],
+    "5. Add single-pattern mode to the app shell in `src/ui/main.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228264037
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229564519
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229788756
+      }
+    ],
+    "6. Checkpoint: corridor and replay": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228264338
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229796840
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230275377
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230457604
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230621488
+      }
+    ],
+    "7.1 Implement `src/ui/comparisonView.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228264484
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230672999
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230754335
+      }
+    ],
+    "7.2 Wire the one-click Rewrite_Comparison into `src/ui/main.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228264617
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230754599
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230811257
+      }
+    ],
+    "8.1 Extend `src/core/parser.ts` with the remaining Subset syntax": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228264895
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230895155
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230941152
+      }
+    ],
+    "8.2 Add out-of-subset rejection to `src/core/parser.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228265221
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230941455
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230985175
+      }
+    ],
+    "8.3 Add the remaining malformed-pattern errors to `src/core/parser.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228265426
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230985602
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230994460
+      }
+    ],
+    "8.5 Add `dot` and `class` matching to `src/core/matcher.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228265602
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231003424
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231014206
+      }
+    ],
+    "9.1 Create `tests/fixtures/referenceExamples.ts` and add the failing preset to `src/core/fixtures.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228265735
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231014751
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231060357
+      }
+    ],
+    "9.2 Write native-equivalence tests in `tests/matcher.test.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228266190
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231061030
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231190840
+      }
+    ],
+    "9.9 Add the step-limit exhaustion test to `tests/matcher.test.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228266407
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231203883
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231212448
+      }
+    ],
+    "10.1 Create `src/ui/presets.ts` and wire Preset buttons into `src/ui/main.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228266612
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231269291
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231320069
+      }
+    ],
+    "11.1 Configure the static build": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228266810
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231343293
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231361436
+      }
+    ],
+    "12. Final checkpoint": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228267010
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231379497
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231535340
+      }
+    ],
+    "3.3 Write component tests for corridor drawing in `tests/ui/corridorView.test.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228276605
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228285916
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228525908
+      }
+    ],
+    "4.5 Write unit tests for the replay model and controller in `tests/ui/replay.test.ts`": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228528453
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228549061
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229410327
+      }
+    ],
+    "4.6 Extend `tests/ui/corridorView.test.ts` with replay and limit-message tests": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796228528930
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229565016
+      },
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229788306
+      }
+    ],
+    "4. Replay the Trace with a ghost": [
+      {
+        "executionId": "e31cd6cc-7f32-4e95-a4e1-7ed788503017",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796229555592
+      }
+    ],
+    "7. Full Comparison_View with shared controls": [
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230811420
+      }
+    ],
+    "7.3 Write component tests for the ComparisonView in `tests/ui/comparisonView.test.ts`": [
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230812325
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230825080
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230853930
+      }
+    ],
+    "8.4 Write parser unit tests in `tests/parser.test.ts`": [
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796230994853
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231003045
+      },
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231013917
+      }
+    ],
+    "8. Full Subset parser coverage and matcher semantics": [
+      {
+        "executionId": "4d8be19c-a5fc-4dd9-8b07-01cd36f8f47c",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231014366
+      }
+    ],
+    "9. Reference_Examples and core correctness tests": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231212573
+      }
+    ],
+    "9.3 Write the fixture coverage meta-test in `tests/referenceCoverage.test.ts`": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231250099
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231264121
+      }
+    ],
+    "9.4 Write the accepted-patterns test in `tests/parserAccepts.test.ts`": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231250544
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231264594
+      }
+    ],
+    "9.5 Write the AST span test in `tests/astSpans.test.ts`": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231252409
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231265609
+      }
+    ],
+    "9.6 Write the trace well-formedness test in `tests/trace.test.ts`": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231253184
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231266660
+      }
+    ],
+    "9.7 Add the trace bounds test to `tests/trace.test.ts`": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231253999
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231267552
+      }
+    ],
+    "9.8 Add the determinism test to `tests/trace.test.ts`": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231254669
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231268626
+      }
+    ],
+    "10. Presets in the UI": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231320443
+      }
+    ],
+    "10.2 Write a Preset component test in `tests/ui/presets.test.ts`": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231321266
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231343000
+      }
+    ],
+    "11. Static build and core isolation": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231361669
+      }
+    ],
+    "11.2 Write a core isolation test in `tests/coreIsolation.test.ts`": [
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231361878
+      },
+      {
+        "executionId": "2e5417b2-3503-4bfc-b835-5da9b2f2df96",
+        "chatSessionId": "sess_7a9d0acf-5ef1-44f5-9a10-d6f0e2a3dfbd",
+        "timestamp": 1796231378609
+      }
+    ]
+  }
+}
